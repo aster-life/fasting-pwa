@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Achievement Preview</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>body { background: #0f172a; }</style>
+</head>
+<body>
+<div class="flex justify-center gap-8 p-8 flex-wrap">
+
+  <!-- OMAD tab active -->
+  <div class="w-80">
+    <p class="text-slate-500 text-xs text-center mb-3">OMAD tab 啟用</p>
+    <div class="bg-slate-900 rounded-3xl overflow-hidden px-4 pt-6 pb-20 space-y-4">
+      <h2 class="text-white font-semibold text-lg">斷食成就</h2>
+
+      <!-- Tab -->
+      <div class="flex bg-slate-800 rounded-xl p-1 gap-1">
+        <button class="flex-1 py-2 rounded-lg text-sm font-medium bg-slate-600 text-white shadow">OMAD · 23hr+</button>
+        <button class="flex-1 py-2 rounded-lg text-sm font-medium text-slate-400">16:8 · 16hr+</button>
+      </div>
+
+      <!-- 成就卡 -->
+      <div class="bg-slate-800 rounded-2xl overflow-hidden">
+        <div class="px-4 pt-4 pb-2 flex items-center justify-between">
+          <div>
+            <p class="text-white text-sm font-semibold">OMAD</p>
+            <p class="text-slate-500 text-xs">每日一餐 · 斷食 23hr+</p>
+          </div>
+          <p class="text-white text-2xl font-bold tabular-nums">14<span class="text-sm font-normal text-slate-400 ml-1">次</span></p>
+        </div>
+        <div class="px-4 pb-3 flex items-center gap-3">
+          <span class="text-3xl">🔥</span>
+          <p class="text-sm font-bold text-orange-400">火力全開</p>
+        </div>
+        <div class="px-4 pb-4">
+          <div class="flex items-center justify-between mb-1.5">
+            <p class="text-slate-500 text-xs">🏆 OMAD 達人</p>
+            <p class="text-slate-500 text-xs tabular-nums">14 / 30</p>
+          </div>
+          <div class="w-full bg-slate-700 rounded-full h-1.5 overflow-hidden">
+            <div class="h-1.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-400" style="width:20%"></div>
+          </div>
+          <p class="text-slate-600 text-xs mt-1">還差 16 次</p>
+        </div>
+        <div class="border-t border-slate-700 px-4 py-3 space-y-2.5">
+          <div class="flex items-center gap-2.5"><span class="text-xl w-7 text-center">💧</span><div class="flex-1"><p class="text-xs font-medium text-white">初嘗滋味</p><p class="text-slate-600 text-xs">累計 1 次</p></div><span class="text-green-400 text-xs">✓</span></div>
+          <div class="flex items-center gap-2.5"><span class="text-xl w-7 text-center">🔥</span><div class="flex-1"><p class="text-xs font-medium text-white">火力全開</p><p class="text-slate-600 text-xs">累計 10 次</p></div><span class="text-green-400 text-xs">✓</span></div>
+          <div class="flex items-center gap-2.5 opacity-35"><span class="text-xl w-7 text-center">🏆</span><div class="flex-1"><p class="text-xs font-medium text-slate-400">OMAD 達人</p><p class="text-slate-600 text-xs">累計 30 次</p></div><span class="text-slate-600 text-xs tabular-nums">16 次</span></div>
+          <div class="flex items-center gap-2.5 opacity-35"><span class="text-xl w-7 text-center">👑</span><div class="flex-1"><p class="text-xs font-medium text-slate-400">OMAD 王者</p><p class="text-slate-600 text-xs">累計 60 次</p></div><span class="text-slate-600 text-xs tabular-nums">46 次</span></div>
+          <div class="flex items-center gap-2.5 opacity-35"><span class="text-xl w-7 text-center">💎</span><div class="flex-1"><p class="text-xs font-medium text-slate-400">傳奇斷食者</p><p class="text-slate-600 text-xs">累計 100 次</p></div><span class="text-slate-600 text-xs tabular-nums">86 次</span></div>
+        </div>
+      </div>
+
+      <!-- 近期紀錄 -->
+      <div class="bg-slate-800 rounded-2xl p-4">
+        <p class="text-slate-400 text-xs uppercase tracking-wider mb-3">近期紀錄</p>
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between"><span class="text-slate-300 text-sm">2026年5月</span><div class="flex items-center gap-1"><span class="text-white font-bold tabular-nums text-sm">6</span><span class="text-slate-500 text-xs">次</span></div></div>
+          <div class="flex items-center justify-between"><span class="text-slate-300 text-sm">2026年4月</span><div class="flex items-center gap-1"><span class="text-white font-bold tabular-nums text-sm">5</span><span class="text-slate-500 text-xs">次</span></div></div>
+          <div class="flex items-center justify-between"><span class="text-slate-300 text-sm">2026年3月</span><div class="flex items-center gap-1"><span class="text-white font-bold tabular-nums text-sm">3</span><span class="text-slate-500 text-xs">次</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 16:8 tab active -->
+  <div class="w-80">
+    <p class="text-slate-500 text-xs text-center mb-3">16:8 tab 啟用</p>
+    <div class="bg-slate-900 rounded-3xl overflow-hidden px-4 pt-6 pb-20 space-y-4">
+      <h2 class="text-white font-semibold text-lg">斷食成就</h2>
+
+      <!-- Tab -->
+      <div class="flex bg-slate-800 rounded-xl p-1 gap-1">
+        <button class="flex-1 py-2 rounded-lg text-sm font-medium text-slate-400">OMAD · 23hr+</button>
+        <button class="flex-1 py-2 rounded-lg text-sm font-medium bg-slate-600 text-white shadow">16:8 · 16hr+</button>
+      </div>
+
+      <!-- 成就卡 -->
+      <div class="bg-slate-800 rounded-2xl overflow-hidden">
+        <div class="px-4 pt-4 pb-2 flex items-center justify-between">
+          <div>
+            <p class="text-white text-sm font-semibold">16:8</p>
+            <p class="text-slate-500 text-xs">時間限食 · 斷食 16hr+</p>
+          </div>
+          <p class="text-white text-2xl font-bold tabular-nums">28<span class="text-sm font-normal text-slate-400 ml-1">次</span></p>
+        </div>
+        <div class="px-4 pb-3 flex items-center gap-3">
+          <span class="text-3xl">⚡</span>
+          <p class="text-sm font-bold text-yellow-400">穩定燃脂</p>
+        </div>
+        <div class="px-4 pb-4">
+          <div class="flex items-center justify-between mb-1.5">
+            <p class="text-slate-500 text-xs">🏅 16:8 達人</p>
+            <p class="text-slate-500 text-xs tabular-nums">28 / 50</p>
+          </div>
+          <div class="w-full bg-slate-700 rounded-full h-1.5 overflow-hidden">
+            <div class="h-1.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-400" style="width:40%"></div>
+          </div>
+          <p class="text-slate-600 text-xs mt-1">還差 22 次</p>
+        </div>
+        <div class="border-t border-slate-700 px-4 py-3 space-y-2.5">
+          <div class="flex items-center gap-2.5"><span class="text-xl w-7 text-center">🌱</span><div class="flex-1"><p class="text-xs font-medium text-white">輕食起步</p><p class="text-slate-600 text-xs">累計 1 次</p></div><span class="text-green-400 text-xs">✓</span></div>
+          <div class="flex items-center gap-2.5"><span class="text-xl w-7 text-center">⚡</span><div class="flex-1"><p class="text-xs font-medium text-white">穩定燃脂</p><p class="text-slate-600 text-xs">累計 20 次</p></div><span class="text-green-400 text-xs">✓</span></div>
+          <div class="flex items-center gap-2.5 opacity-35"><span class="text-xl w-7 text-center">🏅</span><div class="flex-1"><p class="text-xs font-medium text-slate-400">16:8 達人</p><p class="text-slate-600 text-xs">累計 50 次</p></div><span class="text-slate-600 text-xs tabular-nums">22 次</span></div>
+          <div class="flex items-center gap-2.5 opacity-35"><span class="text-xl w-7 text-center">🎖️</span><div class="flex-1"><p class="text-xs font-medium text-slate-400">16:8 王者</p><p class="text-slate-600 text-xs">累計 100 次</p></div><span class="text-slate-600 text-xs tabular-nums">72 次</span></div>
+          <div class="flex items-center gap-2.5 opacity-35"><span class="text-xl w-7 text-center">🌟</span><div class="flex-1"><p class="text-xs font-medium text-slate-400">16:8 傳奇</p><p class="text-slate-600 text-xs">累計 200 次</p></div><span class="text-slate-600 text-xs tabular-nums">172 次</span></div>
+        </div>
+      </div>
+
+      <!-- 近期紀錄 -->
+      <div class="bg-slate-800 rounded-2xl p-4">
+        <p class="text-slate-400 text-xs uppercase tracking-wider mb-3">近期紀錄</p>
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between"><span class="text-slate-300 text-sm">2026年5月</span><div class="flex items-center gap-1"><span class="text-white font-bold tabular-nums text-sm">10</span><span class="text-slate-500 text-xs">次</span></div></div>
+          <div class="flex items-center justify-between"><span class="text-slate-300 text-sm">2026年4月</span><div class="flex items-center gap-1"><span class="text-white font-bold tabular-nums text-sm">11</span><span class="text-slate-500 text-xs">次</span></div></div>
+          <div class="flex items-center justify-between"><span class="text-slate-300 text-sm">2026年3月</span><div class="flex items-center gap-1"><span class="text-white font-bold tabular-nums text-sm">7</span><span class="text-slate-500 text-xs">次</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
