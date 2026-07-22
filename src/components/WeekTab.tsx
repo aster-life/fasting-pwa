@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { AppSettings, DayConfig, DayMode, DailyLog } from '../types'
+import type { AppSettings, DayConfig, DayMode } from '../types'
 import { DAY_NAMES, MODE_LABEL, MODE_COLOR } from '../types'
 import { TimeInput } from './TimeInput'
 
@@ -31,7 +31,7 @@ function addHours(timeStr: string, hours: number): string {
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`
 }
 
-// 用下一天的 eatStart 計算實際斷食分鐘數（永遠跨午夜）
+// 用下一天的 eatStart 計算計畫斷食分鐘數（永遠跨午夜）
 function calcFastingMins(eatEnd: string, nextEatStart: string): number {
   const endMins = toMins(eatEnd)
   const nextStartMins = toMins(nextEatStart)
@@ -44,21 +44,18 @@ function fmtHours(mins: number): string {
   return m === 0 ? `${h}h` : `${h}h ${m}m`
 }
 
-// 24h 時間軸元件
-function DayTimeline({ config, nextConfig, log, nextLog }: {
-  config: DayConfig; nextConfig: DayConfig; log?: DailyLog; nextLog?: DailyLog
+// 24h 時間軸元件：週計畫頁只呈現計畫，不讀取每日實際紀錄。
+function DayTimeline({ config, nextConfig }: {
+  config: DayConfig; nextConfig: DayConfig
 }) {
   const TOTAL = 24 * 60
   const startMins = toMins(config.eatStart)
   const endMins = toMins(config.eatEnd)
-  // 隔天是放縱日且無 log → 不計畫斷食；有 log 表示有調整，仍可計算
-  const nextIsFree = nextConfig.mode === 'free' && !nextLog
+  // 隔天是放縱日 → 不計畫斷食
+  const nextIsFree = nextConfig.mode === 'free'
   const fastingMins = nextIsFree ? null : calcFastingMins(config.eatEnd, nextConfig.eatStart)
 
-  // 實際斷食結束時間：優先用隔天的實際開始時間，沒有才用計畫值
-  const actualNextStart = nextLog?.actualStart ?? nextConfig.eatStart
-  // 放縱日有 log（有手動調整）時，視同一般日顯示時間軸
-  const isFreeDay = config.mode === 'free' && !log
+  const isFreeDay = config.mode === 'free'
 
   // 進食窗口在今日 24h 軸上的位置
   const eatLeft = (startMins / TOTAL) * 100
@@ -111,47 +108,10 @@ function DayTimeline({ config, nextConfig, log, nextLog }: {
               </span>
             </div>
           </div>
-
-          {/* 實際行（有 log 才顯示） */}
-          {log && (
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-1.5">
-                <div className="w-2 h-2 rounded-full bg-emerald-400" />
-                <span className="text-emerald-300 text-xs">
-                  實際 {log.actualStart} – {log.actualEnd}
-                </span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <div className="w-2 h-2 rounded-full bg-red-400" />
-                <span className="text-red-300 text-xs">
-                  {nextIsFree ? (
-                    <>斷食 {log.actualEnd} → <span className="text-green-400/80">隔日放縱日</span></>
-                  ) : (
-                    <>
-                      斷食 {log.actualEnd} → 隔日 {actualNextStart}
-                      {nextLog?.actualStart ? <span className="text-slate-500">（實）</span> : <span className="text-slate-600">（計）</span>}
-                      {'  '}
-                      <span className="text-white font-semibold">
-                        {fmtHours(calcFastingMins(log.actualEnd, actualNextStart))}
-                      </span>
-                    </>
-                  )}
-                </span>
-              </div>
-            </div>
-          )}
         </div>
       )}
     </div>
   )
-}
-
-function getDateStrForDay(targetDay: number): string {
-  const now = new Date()
-  const diff = targetDay - now.getDay()
-  const d = new Date(now)
-  d.setDate(now.getDate() + diff)
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
 export function WeekTab({ settings, onUpdate, onSave }: Props) {
@@ -275,8 +235,6 @@ export function WeekTab({ settings, onUpdate, onSave }: Props) {
             <DayTimeline
               config={config}
               nextConfig={nextConfig}
-              log={settings.logs[getDateStrForDay(dayIndex)]}
-              nextLog={settings.logs[getDateStrForDay(nextDayIndex)]}
             />
           </div>
         )
