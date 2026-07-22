@@ -10,9 +10,10 @@ import {
 interface Props {
   settings: AppSettings
   onUpdate: (settings: AppSettings) => void
+  onFlushSave: (s: AppSettings) => void
 }
 
-export function TodayTab({ settings, onUpdate }: Props) {
+export function TodayTab({ settings, onUpdate, onFlushSave }: Props) {
   const [, setTick] = useState(0)
 
   useEffect(() => {
@@ -45,25 +46,28 @@ export function TodayTab({ settings, onUpdate }: Props) {
     : 'border-slate-600 shadow-slate-600/20'
   const bgGlow = status.canEat ? 'bg-green-500/10' : 'bg-slate-800/50'
 
-  // 更新 override 並同步寫入 log（實際記錄）
+  // 更新 override 並同步寫入 log（實際記錄），立即 flush 避免 debounce 期間關 app 遺失
   function applyOverride(eatStart: string, eatEnd: string) {
     const date = todayDateStr()
-    onUpdate({
+    const next = {
       ...settings,
       todayOverride: { date, eatStart, eatEnd },
       logs: {
         ...settings.logs,
         [date]: { date, actualStart: eatStart, actualEnd: eatEnd },
       },
-    })
+    }
+    onUpdate(next)
+    onFlushSave(next)
   }
-
 
   // 清除 override，回到週計畫（同步移除今日 log，避免成就用到舊數值）
   function clearOverride() {
     const date = todayDateStr()
     const { [date]: _removed, ...restLogs } = settings.logs
-    onUpdate({ ...settings, todayOverride: null, logs: restLogs })
+    const next = { ...settings, todayOverride: null, logs: restLogs }
+    onUpdate(next)
+    onFlushSave(next)
   }
 
   return (

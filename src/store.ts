@@ -3,6 +3,7 @@ import type { User } from '@supabase/supabase-js'
 import type { AppSettings } from './types'
 import { DEFAULT_SETTINGS } from './types'
 import { supabase } from './supabase'
+import { backfillMissingLogs } from './utils'
 
 const LEGACY_STORAGE_KEY = 'fasting-pwa-settings'
 
@@ -59,7 +60,18 @@ export function useSettings(userId: string | undefined) {
         const loaded = data.settings as Partial<AppSettings>
         const merged = { ...DEFAULT_SETTINGS, ...loaded }
         if (!merged.trackingStartDate) merged.trackingStartDate = '2026-05-20'
-        setSettingsState(merged)
+
+        const backfilled = backfillMissingLogs(merged)
+        setSettingsState(backfilled)
+        settingsRef.current = backfilled
+
+        if (backfilled !== merged) {
+          await supabase.from('user_settings').upsert({
+            user_id: userId,
+            settings: backfilled,
+            updated_at: new Date().toISOString(),
+          })
+        }
       } else {
         // First login — migrate localStorage data if present
         try {
@@ -67,10 +79,12 @@ export function useSettings(userId: string | undefined) {
           if (raw) {
             const parsed = JSON.parse(raw) as AppSettings
             const merged = { ...DEFAULT_SETTINGS, ...parsed }
-            setSettingsState(merged)
+            const backfilled = backfillMissingLogs(merged)
+            setSettingsState(backfilled)
+            settingsRef.current = backfilled
             await supabase.from('user_settings').upsert({
               user_id: userId,
-              settings: merged,
+              settings: backfilled,
               updated_at: new Date().toISOString(),
             })
             localStorage.removeItem(LEGACY_STORAGE_KEY)

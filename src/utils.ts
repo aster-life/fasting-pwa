@@ -243,6 +243,43 @@ export function calcTotalFastingBreakdown(
   return total
 }
 
+// 每次 session 開啟時呼叫：把 trackingStartDate 到昨天之間沒有 log 的日子，
+// 用當時的 weekPlan 補上。因為改 plan 一定要先開 app，開 app 就先跑這個，
+// 所以補入的 plan 必然是那段期間實際在用的 plan。
+export function backfillMissingLogs(settings: AppSettings): AppSettings {
+  if (!settings.trackingStartDate) return settings
+
+  const today = todayDateStr()
+  const [ty, tm, td] = today.split('-').map(Number)
+  const todayDate = new Date(ty, tm - 1, td)
+
+  const [sy, sm, sd] = settings.trackingStartDate.split('-').map(Number)
+  const cursor = new Date(sy, sm - 1, sd)
+
+  const updatedLogs = { ...settings.logs }
+  let changed = false
+
+  while (cursor < todayDate) {
+    const dateStr = makeDateStr(cursor)
+
+    if (!updatedLogs[dateStr]) {
+      const dayOfWeek = cursor.getDay()
+      const config = settings.weekPlan[dayOfWeek]
+      updatedLogs[dateStr] = {
+        date: dateStr,
+        actualStart: config.eatStart,
+        actualEnd: config.eatEnd,
+      }
+      changed = true
+    }
+
+    cursor.setDate(cursor.getDate() + 1)
+  }
+
+  if (!changed) return settings
+  return { ...settings, logs: updatedLogs }
+}
+
 export function scheduleNotification(
   title: string,
   body: string,

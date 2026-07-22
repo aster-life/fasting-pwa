@@ -26,7 +26,7 @@ export default function App() {
 
   return (
     <div className="min-h-svh bg-slate-900 relative">
-      {tab === 'today' && <TodayTab settings={settings} onUpdate={setSettings} />}
+      {tab === 'today' && <TodayTab settings={settings} onUpdate={setSettings} onFlushSave={flushSave} />}
       {tab === 'week' && <WeekTab settings={settings} onUpdate={setSettings} onSave={(name) => {
         const newTpl = { id: Date.now().toString(), name, plan: settings.weekPlan }
         const existing = settings.templates ?? []
